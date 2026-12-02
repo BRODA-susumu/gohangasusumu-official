@@ -1,14 +1,19 @@
 {
   "latest_video": {
-    "id": "SS-KRXrEp0M",
-    "title": "🍻蟲主総会MCたちによる振り返り打ち上げ！",
-    "published": "2026-11-30T14:36:35+00:00"
+    "id": "zSNGhDpI1x8",
+    "title": "【第45回】ご飯がすすむの企画室【2026年12月2日放送】",
+    "published": "2026-12-02T16:23:22+00:00"
   },
   "pinned_post": {
     "url": "https://x.com/ahirugohan084/status/1659294063219318784"
   },
-  "updated_at": "2026-12-01T09:35:50+00:00",
+  "updated_at": "2026-12-02T16:26:35+00:00",
   "latest_videos": [
+    {
+      "id": "zSNGhDpI1x8",
+      "title": "【第45回】ご飯がすすむの企画室【2026年12月2日放送】",
+      "published": "2026-12-02T16:23:22+00:00"
+    },
     {
       "id": "SS-KRXrEp0M",
       "title": "🍻蟲主総会MCたちによる振り返り打ち上げ！",
@@ -28,11 +33,6 @@
       "id": "CsB37uIZnzw",
       "title": "【第43回】ご飯がすすむの企画室【2026年11月18日放送】",
       "published": "2026-11-18T16:42:02+00:00"
-    },
-    {
-      "id": "ShcLC6cW-UQ",
-      "title": "【第42回】ご飯がすすむの企画室【2026年11月11日放送】",
-      "published": "2026-11-12T03:26:03+00:00"
     }
   ],
   "upcoming_lives": []
