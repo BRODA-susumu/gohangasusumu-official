@@ -1,14 +1,19 @@
 {
   "latest_video": {
-    "id": "U2NVGrXhJdo",
-    "title": "寝る前にポケポケであそぶ【縦型配信テスト】",
-    "published": "2026-12-07T04:40:56+00:00"
+    "id": "ehMvwgUBM_A",
+    "title": "【第46回】ご飯がすすむの企画室【2026年12月9日放送】",
+    "published": "2026-12-10T02:58:38+00:00"
   },
   "pinned_post": {
     "url": "https://x.com/ahirugohan084/status/1659294063219318784"
   },
-  "updated_at": "2026-12-07T02:05:10+00:00",
+  "updated_at": "2026-12-10T09:02:17+00:00",
   "latest_videos": [
+    {
+      "id": "ehMvwgUBM_A",
+      "title": "【第46回】ご飯がすすむの企画室【2026年12月9日放送】",
+      "published": "2026-12-10T02:58:38+00:00"
+    },
     {
       "id": "U2NVGrXhJdo",
       "title": "寝る前にポケポケであそぶ【縦型配信テスト】",
@@ -28,11 +33,6 @@
       "id": "pFKZUKx87cU",
       "title": "【コラボ】BIGなゲストとDAISOトレカ３種対決！！ #蟲神器 #イジンデン #千怪戦戯",
       "published": "2026-11-27T11:01:46+00:00"
-    },
-    {
-      "id": "SV0eF1TfCzo",
-      "title": "【コラボ】V蟲主と騙し合いのゲームをする！｜めっちゃカメレオン&Among Us",
-      "published": "2026-11-19T22:06:02+00:00"
     }
   ],
   "upcoming_lives": []
