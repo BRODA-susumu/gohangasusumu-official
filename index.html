@@ -291,6 +291,21 @@
   .goods-card { display: flex; gap: 20px; align-items: center; background: var(--card-soft); border: 2px solid var(--line); border-radius: 16px; padding: 22px 24px; flex-wrap: wrap; }
   .goods-card .g-body { flex: 1; min-width: 220px; }
 
+  /* news slideshow */
+  .slideshow { position: relative; margin: 0 0 22px; border: 2px solid var(--line); border-radius: 16px; overflow: hidden; background: #111; box-shadow: 3px 3px 0 var(--line); }
+  .ss-track { position: relative; aspect-ratio: 16 / 9; }
+  .ss-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+  .ss-slide.is-active { opacity: 1; }
+  .ss-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ss-btn { position: absolute; top: calc(50% - 14px); transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); background: rgba(255,255,255,.88); color: var(--ink); font-size: 26px; line-height: 1; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0 0 3px; }
+  .ss-prev { left: 10px; }
+  .ss-next { right: 10px; }
+  .ss-dots { display: flex; justify-content: center; gap: 10px; padding: 9px 0; background: var(--line); }
+  #newsSlideshow ~ #newsList .news-empty { display: none; }
+  .ss-dots button { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #fff; background: rgba(0,0,0,.35); padding: 0; cursor: pointer; }
+  .ss-dots button[aria-current="true"] { background: #fff; }
+  @media (max-width: 560px) { .ss-btn { width: 32px; height: 32px; font-size: 22px; } }
+  @media (prefers-reduced-motion: reduce) { .ss-slide { transition: none; } }
   /* news cards (thumbnail + auto-expire) */
   .news-list { display: flex; flex-direction: column; gap: 16px; }
   .news-card {
@@ -462,6 +477,19 @@
       </div>
     </summary>
     <div class="wrap sec-body">
+      <div class="slideshow" id="newsSlideshow" aria-roledescription="スライドショー" aria-label="VTuber限定公認大会 VOL.2 のお知らせ">
+        <div class="ss-track">
+          <div class="ss-slide is-active"><img src="img/taikai2/1.webp" alt="蟲神器 VTuber限定公認大会 めざせ！最強の蟲主 第2回開催のお知らせ" width="1920" height="1080"></div>
+          <div class="ss-slide"><img src="img/taikai2/2.webp" alt="募集予定人数 16名" width="1920" height="1080" loading="lazy"></div>
+          <div class="ss-slide"><img src="img/taikai2/3.webp" alt="優勝商品 オリジナルデッキケース" width="1920" height="1080" loading="lazy"></div>
+          <div class="ss-slide"><img src="img/taikai2/4.webp" alt="協賛パートナー募集 V神器を盛り上げたい人を募集！ 参加者・視聴者プレゼント用物品提供、V神器特集note・動画の制作、大会当日の応援配信など。気になった方はご飯がすすむのXにDMをしてください" width="1920" height="1080" loading="lazy"></div>
+          <div class="ss-slide"><img src="img/taikai2/5.webp" alt="2027 開催決定" width="1920" height="1080" loading="lazy"></div>
+          <div class="ss-slide"><img src="img/taikai2/6.webp" alt="VTuber限定公認大会 VOL.2 2027 エントリー開始：2026年12月中旬 大会日程：2027年1月中下旬ごろ（日程調整中）" width="1920" height="1080" loading="lazy"></div>
+        </div>
+        <button class="ss-btn ss-prev" type="button" aria-label="前の画像">&#8249;</button>
+        <button class="ss-btn ss-next" type="button" aria-label="次の画像">&#8250;</button>
+        <div class="ss-dots"></div>
+      </div>
       <div id="newsList" class="news-list"><p class="news-empty">読み込み中…</p></div>
     </div>
   </details>
@@ -873,6 +901,46 @@ window.SiteNews = (function () {
     .catch(function () {
       if (window.SiteNews) window.SiteNews.setManual([]);
     });
+})();
+</script>
+<script>
+// 今後の活動：画像スライドショー（自動送り・矢印・ドット・スワイプ）
+(function () {
+  var root = document.getElementById('newsSlideshow');
+  if (!root) return;
+  var slides = root.querySelectorAll('.ss-slide');
+  var dotsBox = root.querySelector('.ss-dots');
+  var idx = 0, timer = null, INTERVAL = 5000;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dots = [];
+  for (var i = 0; i < slides.length; i++) {
+    (function (n) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', (n + 1) + '枚目');
+      b.addEventListener('click', function () { go(n); restart(); });
+      dotsBox.appendChild(b); dots.push(b);
+    })(i);
+  }
+  function go(n) {
+    idx = (n + slides.length) % slides.length;
+    for (var i = 0; i < slides.length; i++) {
+      slides[i].classList.toggle('is-active', i === idx);
+      dots[i].setAttribute('aria-current', i === idx ? 'true' : 'false');
+    }
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function restart() { stop(); if (!reduce) timer = setInterval(function () { go(idx + 1); }, INTERVAL); }
+  root.querySelector('.ss-prev').addEventListener('click', function () { go(idx - 1); restart(); });
+  root.querySelector('.ss-next').addEventListener('click', function () { go(idx + 1); restart(); });
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', restart);
+  var sx = null;
+  root.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; stop(); }, { passive: true });
+  root.addEventListener('touchend', function (e) {
+    if (sx !== null) { var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1)); }
+    sx = null; restart();
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else restart(); });
+  go(0); restart();
 })();
 </script>
 <script src="totop.js" defer></script>
