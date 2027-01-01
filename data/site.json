@@ -7,12 +7,17 @@
   "pinned_post": {
     "url": "https://x.com/ahirugohan084/status/1659294063219318784"
   },
-  "updated_at": "2026-12-31T01:20:12+00:00",
+  "updated_at": "2027-01-01T01:41:40+00:00",
   "latest_videos": [
     {
       "id": "5TyONbl7y-s",
       "title": "【第47回】ご飯がすすむの企画室【2026年12月23日放送】",
       "published": "2026-12-23T19:53:39+00:00"
+    },
+    {
+      "id": "5Yjwa7g6wVs",
+      "title": "【蟲神器】第２回VTuber限定公認大会｜蟲神器 めざせ！最強の蟲主【主催配信】",
+      "published": "2026-12-23T11:40:41+00:00"
     },
     {
       "id": "ehMvwgUBM_A",
@@ -28,19 +33,7 @@
       "id": "zSNGhDpI1x8",
       "title": "【第45回】ご飯がすすむの企画室【2026年12月2日放送】",
       "published": "2026-12-02T16:23:22+00:00"
-    },
-    {
-      "id": "SS-KRXrEp0M",
-      "title": "🍻蟲主総会MCたちによる振り返り打ち上げ！",
-      "published": "2026-11-30T14:36:35+00:00"
     }
   ],
-  "upcoming_lives": [
-    {
-      "video_id": "5Yjwa7g6wVs",
-      "title": "【蟲神器】第２回VTuber限定公認大会｜蟲神器 めざせ！最強の蟲主【主催配信】",
-      "start": "2027-01-28T12:10:00+00:00",
-      "url": "https://www.youtube.com/watch?v=5Yjwa7g6wVs"
-    }
-  ]
+  "upcoming_lives": []
 }
